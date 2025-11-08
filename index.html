@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>FFB-IPE — BigInt-safe (2048 supported)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>FFB-IPE Demo — BigInt-safe (2048 supported, no explanation)</h1>
+
+  <div class="section">
+    <div class="controls">
+      <label class="small">K×K:
+        <select id="resizeSelect">
+          <option value="2048">2048×2048</option>
+        </select>
+      </label>
+
+      <input id="fileInput" type="file" accept="image/*" />
+      <button id="genBtn" class="btn">Tạo & Chạy</button>
+      <button id="autoBtn" class="btn">Auto ▶</button>
+      <button id="resetBtn" class="btn">Reset</button>
+      <span class="small">Probe Y: chọn ~5% hàng để đảo nhẹ (50%).</span>
+    </div>
+
+    <div class="note" style="margin-top:8px">
+      Ảnh hiển thị là <b>grayscale</b> sau khi resize. Vector X = mean per row → ±1. Rows flipped trong Y sẽ được đảo nhẹ (50%).
+    </div>
+  </div>
+
+  <div class="section canvasWrap">
+    <div>
+      <h3>Template (X) — ảnh grayscale đã resize</h3>
+      <canvas id="canvasX" class="display" width="360" height="360"></canvas>
+      <div id="valuesX" class="values"></div>
+    </div>
+    <div>
+      <h3>Probe (Y) — hàng bị flip được đảo nhẹ 50%</h3>
+      <canvas id="canvasY" class="display" width="360" height="360"></canvas>
+      <div id="valuesY" class="values"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button id="stepBtn" class="btn">Bước tiếp</button>
+      <span class="small" id="stepIndicator">Step 0 / 7</span>
+    </div>
+    <div style="margin-top:12px"><div id="explain" class="note">Upload ảnh rồi nhấn “Tạo & Chạy”.</div></div>
+    <div style="margin-top:12px"><pre id="stepData">—</pre></div>
+  </div>
+
+  <div class="section">
+    <h3>Kết quả so sánh</h3>
+    <div class="resultbar"><div id="plainBar" class="fill red" style="width:0%">0%</div></div>
+    <div class="resultbar"><div id="encBar" class="fill red" style="width:0%">0%</div></div>
+    <div style="margin-top:10px" id="summary" class="note"></div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="scheme.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
